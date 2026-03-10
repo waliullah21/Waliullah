@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Md. Wali Ullah — Applied Mathematics, UC Merced</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ════════════════════════════════
+   DESIGN TOKENS
+════════════════════════════════ */
+:root {
+  --cream:    #F8F5EF;
+  --cream2:   #EDE9E0;
+  --navy:     #0D1B2A;
+  --navy2:    #162336;
+  --navy3:    #1E3048;
+  --gold:     #B8963E;
+  --gold2:    #D4AF6A;
+  --slate:    #4A5C6E;
+  --slate2:   #7A8FA0;
+  --text:     #1A2733;
+  --muted:    #5A6E7E;
+  --border:   rgba(13,27,42,0.1);
+  --border2:  rgba(184,150,62,0.3);
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Outfit', system-ui, sans-serif;
+  --shadow:   0 4px 30px rgba(13,27,42,0.08);
+  --shadow2:  0 12px 50px rgba(13,27,42,0.14);
+}
+
+/* ════════════════════════════════
+   RESET & BASE
+════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--cream);color:var(--text);font-family:var(--sans);font-weight:400;line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ════════════════════════════════
+   SCROLLBAR
+════════════════════════════════ */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* ════════════════════════════════
+   NAVIGATION
+════════════════════════════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4rem;height:64px;
+  background:rgba(248,245,239,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow 0.3s;
+}
+nav.scrolled{box-shadow:0 2px 20px rgba(13,27,42,0.07)}
+.nav-brand{
+  display:flex;align-items:center;gap:0.8rem;
+}
+.nav-monogram{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--navy);
+  color:#fff;
+  font-family:var(--serif);font-size:1rem;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+  letter-spacing:0.03em;
+  flex-shrink:0;
+}
+.nav-name-text{
+  font-family:var(--serif);font-size:1rem;font-weight:600;
+  color:var(--navy);letter-spacing:0.02em;
+}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--muted);
+  transition:color 0.25s;
+  position:relative;padding-bottom:2px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);transition:transform 0.25s;
+}
+.nav-links a:hover{color:var(--navy)}
+.nav-links a:hover::after{transform:scaleX(1)}
+
+/* ════════════════════════════════
+   HERO / HEADER
+════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:7rem 4rem 4rem;
+  position:relative;overflow:hidden;
+  background:var(--navy);
+}
+.hero-bg-pattern{
+  position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 70% 50%, rgba(184,150,62,0.06) 0%, transparent 60%),
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.02) 0%, transparent 40%);
+  pointer-events:none;
+}
+.hero-bg-lines{
+  position:absolute;right:0;top:0;bottom:0;width:50%;
+  background-image:repeating-linear-gradient(
+    0deg, transparent, transparent 59px, rgba(255,255,255,0.025) 60px
+  ),
+  repeating-linear-gradient(
+    90deg, transparent, transparent 59px, rgba(255,255,255,0.025) 60px
+  );
+  pointer-events:none;
+}
+.hero-left{
+  position:relative;z-index:1;
+  padding-right:3rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.35rem 1rem;
+  background:rgba(184,150,62,0.12);
+  border:1px solid rgba(184,150,62,0.3);
+  font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gold2);font-weight:500;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.7s 0.2s forwards;
+}
+.hero-badge span{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);
+  display:inline-block;animation:pulse 2s infinite;
+}
+.hero-name{
+  font-family:var(--serif);
+  font-size:clamp(2.8rem,4.5vw,4.8rem);
+  font-weight:300;
+  color:#fff;
+  line-height:1.1;
+  letter-spacing:-0.01em;
+  margin-bottom:0.5rem;
+  opacity:0;animation:fadeUp 0.8s 0.35s forwards;
+}
+.hero-name strong{font-weight:700;display:block}
+.hero-divider{
+  width:60px;height:2px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+  margin:1.5rem 0;
+  opacity:0;animation:fadeUp 0.7s 0.5s forwards;
+}
+.hero-title{
+  font-family:var(--serif);font-size:1.15rem;
+  font-style:italic;color:var(--gold2);font-weight:400;
+  margin-bottom:0.5rem;
+  opacity:0;animation:fadeUp 0.7s 0.6s forwards;
+}
+.hero-dept{
+  font-size:0.85rem;color:rgba(255,255,255,0.5);
+  font-weight:300;line-height:1.6;
+  margin-bottom:2rem;
+  opacity:0;animation:fadeUp 0.7s 0.7s forwards;
+}
+.hero-dept a{color:var(--gold2);transition:opacity 0.2s}
+.hero-dept a:hover{opacity:0.8}
+.hero-interests{
+  margin-bottom:2.5rem;
+  opacity:0;animation:fadeUp 0.7s 0.8s forwards;
+}
+.hero-interests-label{
+  font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);margin-bottom:0.7rem;font-weight:500;
+}
+.hero-int-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.hero-int-tag{
+  padding:0.25rem 0.75rem;
+  font-size:0.72rem;
+  border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.65);
+  border-radius:2px;
+  transition:border-color 0.2s,color 0.2s;
+}
+.hero-int-tag:hover{border-color:var(--gold2);color:var(--gold2)}
+.hero-cta{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.7s 0.95s forwards;
+}
+.btn-primary{
+  padding:0.75rem 2rem;
+  background:var(--gold);color:#fff;
+  font-size:0.78rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  border:none;cursor:pointer;
+  transition:background 0.25s,transform 0.2s;
+  display:inline-block;
+}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-ghost{
+  padding:0.75rem 2rem;
+  background:transparent;color:rgba(255,255,255,0.75);
+  font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,0.2);
+  transition:border-color 0.25s,color 0.25s,transform 0.2s;
+  display:inline-block;
+}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.6);color:#fff;transform:translateY(-2px)}
+
+/* Hero right — profile card */
+.hero-right{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;align-items:center;
+  opacity:0;animation:fadeUp 1s 0.5s forwards;
+}
+.profile-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:2.5rem;
+  width:100%;max-width:380px;
+  backdrop-filter:blur(10px);
+}
+.profile-avatar{
+  width:120px;height:120px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy3),var(--slate));
+  margin:0 auto 1.5rem;
+  border:3px solid rgba(184,150,62,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:2.8rem;font-weight:300;
+  color:var(--gold2);
+  overflow:hidden;
+}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-info{text-align:center}
+.profile-info h3{
+  font-family:var(--serif);font-size:1.2rem;font-weight:600;
+  color:#fff;margin-bottom:0.25rem;
+}
+.profile-info p{font-size:0.78rem;color:rgba(255,255,255,0.45);margin-bottom:1.5rem}
+.profile-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;border-top:1px solid rgba(255,255,255,0.08);
+  margin-top:0;
+}
+.pstat{
+  padding:1rem 0.5rem;text-align:center;
+  border-right:1px solid rgba(255,255,255,0.08);
+}
+.pstat:last-child{border-right:none}
+.pstat-num{
+  font-family:var(--serif);font-size:1.6rem;font-weight:600;
+  color:var(--gold2);line-height:1;
+}
+.pstat-label{font-size:0.6rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.25rem}
+.profile-links{
+  display:flex;gap:0.5rem;justify-content:center;
+  padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);
+  margin-top:1.5rem;
+}
+.plink{
+  width:34px;height:34px;
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,0.5);
+  transition:border-color 0.2s,color 0.2s,background 0.2s;
+}
+.plink:hover{border-color:var(--gold);color:var(--gold);background:rgba(184,150,62,0.08)}
+.plink svg{width:14px;height:14px}
+
+/* ════════════════════════════════
+   SECTION FRAMEWORK
+════════════════════════════════ */
+section{padding:5.5rem 4rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-header{margin-bottom:3.5rem}
+.section-label{
+  font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;
+  display:flex;align-items:center;gap:0.75rem;margin-bottom:0.6rem;
+}
+.section-label::before{
+  content:'';display:inline-block;
+  width:24px;height:1px;background:var(--gold);
+}
+.section-title{
+  font-family:var(--serif);font-size:clamp(1.9rem,3vw,2.8rem);
+  font-weight:600;color:var(--navy);
+  line-height:1.15;letter-spacing:-0.01em;
+}
+.section-title em{font-style:italic;color:var(--gold);font-weight:300}
+.section-rule{
+  width:48px;height:2px;
+  background:var(--gold);margin-top:1.2rem;
+}
+
+/* ════════════════════════════════
+   ABOUT
+════════════════════════════════ */
+#about{background:var(--cream)}
+.about-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:5rem;align-items:start}
+.about-text p{
+  font-size:0.96rem;color:var(--muted);line-height:1.85;margin-bottom:1.2rem;
+}
+.about-text p strong{color:var(--navy);font-weight:600}
+.about-text p a{color:var(--gold);border-bottom:1px solid transparent;transition:border-color 0.2s}
+.about-text p a:hover{border-color:var(--gold)}
+.research-areas{margin-top:2.2rem}
+.ra-title{
+  font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--slate2);font-weight:600;margin-bottom:0.85rem;
+}
+.ra-grid{display:flex;flex-wrap:wrap;gap:0.5rem}
+.ra-tag{
+  padding:0.3rem 0.9rem;font-size:0.73rem;
+  border:1px solid var(--border);color:var(--slate);
+  background:#fff;font-weight:500;
+  transition:background 0.2s,border-color 0.2s,color 0.2s;
+}
+.ra-tag:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+.ra-tag.gold{border-color:var(--border2);color:var(--gold)}
+.ra-tag.gold:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+
+/* Info panel */
+.about-panel{display:flex;flex-direction:column;gap:1.2rem}
+.info-card{
+  background:#fff;
+  border:1px solid var(--border);
+  padding:1.5rem 1.8rem;
+  box-shadow:var(--shadow);
+  transition:box-shadow 0.3s,transform 0.3s;
+}
+.info-card:hover{box-shadow:var(--shadow2);transform:translateY(-3px)}
+.info-card-label{
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:0.6rem;
+}
+.info-card-title{
+  font-family:var(--serif);font-size:1.05rem;font-weight:600;color:var(--navy);
+  margin-bottom:0.15rem;
+}
+.info-card-sub{font-size:0.78rem;color:var(--muted)}
+.skills-grid{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.6rem}
+.skill-pill{
+  padding:0.22rem 0.65rem;font-size:0.68rem;
+  background:var(--cream);border:1px solid var(--border);color:var(--slate);font-weight:500;
+}
+
+/* Awards */
+.awards-list{display:flex;flex-direction:column;gap:0.9rem;margin-top:0.5rem}
+.award-row{
+  display:flex;gap:1rem;align-items:flex-start;
+  padding-bottom:0.9rem;border-bottom:1px solid var(--border);
+}
+.award-row:last-child{border-bottom:none;padding-bottom:0}
+.award-icon{
+  width:30px;height:30px;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.award-icon svg{width:14px;height:14px;color:#fff}
+.award-body strong{display:block;font-size:0.8rem;font-weight:600;color:var(--navy);line-height:1.4}
+.award-body span{font-size:0.72rem;color:var(--muted)}
+
+/* ════════════════════════════════
+   PUBLICATIONS
+════════════════════════════════ */
+#research{background:var(--navy);color:#fff}
+#research .section-title{color:#fff}
+#research .section-title em{color:var(--gold2)}
+#research .section-rule{background:var(--gold2)}
+#research .section-label{color:var(--gold2)}
+#research .section-label::before{background:var(--gold2)}
+.pub-grid{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,0.06)}
+.pub-item{
+  background:var(--navy);
+  padding:2rem 2.5rem;
+  display:grid;grid-template-columns:48px 1fr auto;
+  gap:1.5rem;align-items:start;
+  border-left:3px solid transparent;
+  transition:background 0.2s,border-color 0.2s;
+}
+.pub-item:hover{background:var(--navy2);border-left-color:var(--gold)}
+.pub-index{
+  font-family:var(--serif);font-size:2rem;font-weight:300;
+  color:rgba(255,255,255,0.1);line-height:1;padding-top:3px;
+}
+.pub-content{}
+.pub-year-badge{
+  display:inline-block;
+  padding:0.15rem 0.6rem;
+  font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;
+  background:rgba(184,150,62,0.15);border:1px solid rgba(184,150,62,0.3);
+  color:var(--gold2);font-weight:600;margin-bottom:0.65rem;
+}
+.pub-title{
+  font-family:var(--serif);font-size:1.05rem;font-weight:600;
+  color:#fff;line-height:1.4;margin-bottom:0.5rem;
+}
+.pub-authors{font-size:0.78rem;color:rgba(255,255,255,0.5);margin-bottom:0.3rem}
+.pub-authors strong{color:var(--gold2)}
+.pub-journal{font-size:0.78rem;font-style:italic;color:rgba(255,255,255,0.45);margin-bottom:0.6rem}
+.pub-doi{
+  font-size:0.68rem;letter-spacing:0.04em;
+  color:var(--gold2);opacity:0.7;
+  transition:opacity 0.2s;
+}
+.pub-doi:hover{opacity:1;text-decoration:underline}
+.pub-status{
+  flex-shrink:0;padding:0.3rem 0.9rem;
+  font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;
+  border:1px solid;align-self:start;white-space:nowrap;margin-top:3px;
+}
+.pub-status.published{border-color:rgba(100,200,150,0.4);color:#6bbd96;background:rgba(100,200,150,0.06)}
+.pub-status.review{border-color:rgba(212,175,106,0.4);color:var(--gold2);background:rgba(212,175,106,0.06)}
+
+/* ════════════════════════════════
+   EXPERIENCE & EDUCATION
+════════════════════════════════ */
+#experience{background:var(--cream2)}
+.exp-columns{display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+.exp-col-title{
+  font-family:var(--serif);font-size:1rem;font-weight:700;
+  color:var(--navy);letter-spacing:0.04em;text-transform:uppercase;font-size:0.78rem;
+  margin-bottom:2rem;padding-bottom:0.75rem;
+  border-bottom:2px solid var(--navy);
+  display:flex;align-items:center;gap:0.6rem;
+}
+.exp-col-title svg{width:15px;height:15px;color:var(--gold)}
+.cv-timeline{display:flex;flex-direction:column;gap:0}
+.cv-item{
+  display:grid;grid-template-columns:80px 1fr;
+  gap:1.2rem;
+  padding:1.5rem 0;
+  border-bottom:1px solid var(--border);
+  opacity:0;transform:translateY(16px);
+  transition:opacity 0.5s,transform 0.5s;
+}
+.cv-item.visible{opacity:1;transform:none}
+.cv-item:last-child{border-bottom:none}
+.cv-period{
+  font-size:0.68rem;font-weight:600;letter-spacing:0.04em;
+  color:var(--gold);text-transform:uppercase;
+  line-height:1.5;padding-top:2px;
+}
+.cv-dot-line{
+  position:relative;display:flex;justify-content:flex-end;
+  padding-right:1.2rem;
+}
+.cv-dot{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--gold);border:2px solid var(--cream2);
+  position:absolute;right:0;top:4px;
+  box-shadow:0 0 0 3px rgba(184,150,62,0.15);
+}
+.cv-body{}
+.cv-role{
+  font-family:var(--serif);font-size:1rem;font-weight:700;
+  color:var(--navy);line-height:1.3;margin-bottom:0.15rem;
+}
+.cv-org{
+  font-size:0.78rem;color:var(--gold);font-weight:500;margin-bottom:0.5rem;
+}
+.cv-desc{font-size:0.8rem;color:var(--muted);line-height:1.75}
+.cv-gpa{
+  display:inline-block;margin-top:0.5rem;
+  padding:0.18rem 0.6rem;font-size:0.66rem;font-weight:600;
+  background:#fff;border:1px solid var(--border);color:var(--slate);letter-spacing:0.05em;
+}
+
+/* ════════════════════════════════
+   PROJECTS
+════════════════════════════════ */
+#projects{background:var(--cream)}
+.proj-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+.proj-card{
+  background:#fff;
+  border:1px solid var(--border);
+  padding:2rem;
+  transition:box-shadow 0.3s,transform 0.3s,border-color 0.3s;
+  position:relative;overflow:hidden;
+}
+.proj-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.proj-card:hover::after{transform:scaleX(1)}
+.proj-card:hover{box-shadow:var(--shadow2);transform:translateY(-4px);border-color:rgba(184,150,62,0.2)}
+.proj-num{
+  font-family:var(--serif);font-size:3rem;font-weight:300;
+  color:var(--cream2);line-height:1;margin-bottom:1rem;
+}
+.proj-category{
+  font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:0.6rem;
+}
+.proj-title{
+  font-family:var(--serif);font-size:1.05rem;font-weight:700;
+  color:var(--navy);line-height:1.3;margin-bottom:0.75rem;
+}
+.proj-desc{font-size:0.78rem;color:var(--muted);line-height:1.8;margin-bottom:1.2rem}
+.proj-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.proj-tag{
+  padding:0.18rem 0.55rem;font-size:0.62rem;
+  background:var(--cream);border:1px solid var(--border);color:var(--slate);
+}
+.proj-status{
+  font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;
+  color:#6bbd96;margin-top:0.7rem;display:block;
+}
+.proj-status.review{color:var(--gold)}
+
+/* ════════════════════════════════
+   PHOTO GALLERY
+════════════════════════════════ */
+#gallery{background:var(--navy2)}
+#gallery .section-title{color:#fff}
+#gallery .section-title em{color:var(--gold2)}
+#gallery .section-rule{background:var(--gold2)}
+#gallery .section-label{color:var(--gold2)}
+#gallery .section-label::before{background:var(--gold2)}
+.gallery-intro{
+  font-size:0.88rem;color:rgba(255,255,255,0.45);
+  max-width:540px;margin-bottom:2.5rem;line-height:1.7;
+}
+.gallery-filters{
+  display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:2.5rem;
+}
+.gf-btn{
+  padding:0.35rem 1.1rem;
+  font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;
+  border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.45);cursor:pointer;background:transparent;
+  transition:all 0.2s;font-family:var(--sans);
+}
+.gf-btn:hover,.gf-btn.active{
+  background:var(--gold);border-color:var(--gold);color:#fff;
+}
+.gallery-masonry{
+  columns:4;column-gap:1rem;
+}
+.gallery-item{
+  break-inside:avoid;margin-bottom:1rem;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  background:rgba(255,255,255,0.04);
+}
+.gallery-item img{
+  width:100%;display:block;
+  transition:transform 0.4s ease;
+  filter:brightness(0.92);
+}
+.gallery-item:hover img{transform:scale(1.04);filter:brightness(1)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,27,42,0.85) 0%,transparent 50%);
+  opacity:0;transition:opacity 0.3s;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.2rem;
+}
+.gallery-item:hover .gallery-overlay{opacity:1}
+.gallery-caption{font-size:0.75rem;color:#fff;font-weight:500;line-height:1.4}
+.gallery-sub{font-size:0.65rem;color:rgba(255,255,255,0.6);margin-top:0.2rem}
+.gallery-expand{
+  position:absolute;top:0.8rem;right:0.8rem;
+  width:28px;height:28px;
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);
+  border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.3s;
+}
+.gallery-item:hover .gallery-expand{opacity:1}
+.gallery-expand svg{width:12px;height:12px;color:#fff}
+.gallery-placeholder{
+  width:100%;aspect-ratio:auto;
+  display:flex;align-items:center;justify-content:center;
+  min-height:140px;
+  font-family:var(--serif);font-size:0.8rem;
+  color:rgba(255,255,255,0.2);text-align:center;
+  border:1px dashed rgba(255,255,255,0.1);
+}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(5,10,18,0.97);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.lightbox.open{opacity:1;pointer-events:all}
+.lightbox-inner{max-width:80vw;max-height:80vh;position:relative}
+.lightbox-inner img{max-width:100%;max-height:75vh;object-fit:contain;display:block}
+.lightbox-caption{color:rgba(255,255,255,0.6);font-size:0.8rem;margin-top:0.8rem;text-align:center}
+.lightbox-close{
+  position:fixed;top:1.5rem;right:2rem;
+  width:40px;height:40px;border:1px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:rgba(255,255,255,0.7);
+  transition:border-color 0.2s,color 0.2s;background:transparent;
+}
+.lightbox-close:hover{border-color:var(--gold);color:var(--gold)}
+.lightbox-close svg{width:16px;height:16px}
+.lightbox-nav{
+  position:fixed;top:50%;transform:translateY(-50%);
+  width:44px;height:44px;border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:rgba(255,255,255,0.6);
+  transition:border-color 0.2s,color 0.2s;background:transparent;
+}
+.lightbox-nav:hover{border-color:var(--gold);color:var(--gold)}
+.lightbox-prev{left:1.5rem}
+.lightbox-next{right:1.5rem}
+.lightbox-nav svg{width:18px;height:18px}
+
+/* ════════════════════════════════
+   CONTACT
+════════════════════════════════ */
+#contact{background:var(--cream)}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-text h3{
+  font-family:var(--serif);font-size:1.8rem;font-weight:300;
+  color:var(--navy);line-height:1.2;margin-bottom:1rem;
+}
+.contact-text h3 em{font-style:italic;color:var(--gold)}
+.contact-text p{font-size:0.88rem;color:var(--muted);line-height:1.85;margin-bottom:1.5rem}
+.contact-details{display:flex;flex-direction:column;gap:0.8rem;margin-top:2rem}
+.contact-row{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.3rem;background:#fff;border:1px solid var(--border);
+  transition:border-color 0.2s,transform 0.2s;
+}
+.contact-row:hover{border-color:var(--gold);transform:translateX(4px)}
+.contact-row svg{width:16px;height:16px;color:var(--gold);flex-shrink:0}
+.contact-row-info{}
+.contact-row-label{font-size:0.62rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--slate2);font-weight:600}
+.contact-row-value{font-size:0.84rem;color:var(--navy);font-weight:500}
+.contact-row-value a{color:var(--navy);transition:color 0.2s}
+.contact-row-value a:hover{color:var(--gold)}
+.contact-form{background:#fff;border:1px solid var(--border);padding:2.5rem;box-shadow:var(--shadow)}
+.contact-form h4{
+  font-family:var(--serif);font-size:1.2rem;font-weight:600;
+  color:var(--navy);margin-bottom:1.5rem;
+}
+.form-group{margin-bottom:1.2rem}
+.form-group label{
+  display:block;font-size:0.68rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--slate2);font-weight:600;margin-bottom:0.4rem;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;padding:0.75rem 1rem;
+  border:1px solid var(--border);background:var(--cream);
+  font-family:var(--sans);font-size:0.85rem;color:var(--text);
+  transition:border-color 0.2s,background 0.2s;outline:none;
+  resize:vertical;
+}
+.form-group input:focus,
+.form-group textarea:focus{border-color:var(--gold);background:#fff}
+.form-group textarea{min-height:100px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* ════════════════════════════════
+   FOOTER
+════════════════════════════════ */
+footer{
+  background:var(--navy);
+  padding:2.5rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.footer-brand{
+  font-family:var(--serif);font-size:1rem;font-weight:600;color:#fff;
+}
+.footer-brand span{color:var(--gold2)}
+.footer-nav{display:flex;gap:2rem;list-style:none}
+.footer-nav a{font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.35);transition:color 0.2s}
+.footer-nav a:hover{color:var(--gold2)}
+.footer-copy{font-size:0.7rem;color:rgba(255,255,255,0.25)}
+
+/* ════════════════════════════════
+   ANIMATIONS
+════════════════════════════════ */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes pulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:0.5;transform:scale(0.8)}
+}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s,transform 0.6s}
+.reveal.visible{opacity:1;transform:none}
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media(max-width:1024px){
+  #hero{grid-template-columns:1fr;padding:7rem 2.5rem 4rem}
+  .hero-right{display:none}
+  .about-layout,.exp-columns,.contact-layout{grid-template-columns:1fr;gap:3rem}
+  .proj-grid{grid-template-columns:1fr 1fr}
+  .gallery-masonry{columns:3}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  #hero{padding:6.5rem 1.5rem 3.5rem}
+  .pub-item{grid-template-columns:1fr;gap:0.5rem}
+  .pub-index{display:none}
+  .pub-status{align-self:flex-start}
+  .proj-grid{grid-template-columns:1fr}
+  .gallery-masonry{columns:2}
+  footer{flex-direction:column;gap:1.2rem;text-align:center}
+  .footer-nav{flex-wrap:wrap;justify-content:center;gap:1rem}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .gallery-masonry{columns:1}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LIGHTBOX ═══════════════ -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lb-close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <button class="lightbox-nav lightbox-prev" id="lb-prev">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div class="lightbox-inner">
+    <img id="lb-img" src="" alt=""/>
+    <p class="lightbox-caption" id="lb-caption"></p>
+  </div>
+  <button class="lightbox-nav lightbox-next" id="lb-next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+</div>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="main-nav">
+  <div class="nav-brand">
+    <div class="nav-monogram">WU</div>
+    <span class="nav-name-text">Md. Wali Ullah</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Publications</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Research</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-bg-lines"></div>
+  <div class="hero-left">
+    <div class="hero-badge">
+      <span></span>
+      PhD Candidate · Fall 2025 — Present
+    </div>
+    <h1 class="hero-name">
+      Md. Wali
+      <strong>Ullah</strong>
+    </h1>
+    <div class="hero-divider"></div>
+    <p class="hero-title">Applied Mathematician & Researcher</p>
+    <p class="hero-dept">
+      Department of Applied Mathematics<br>
+      <a href="https://www.ucmerced.edu" target="_blank">University of California, Merced</a> · Merced, CA, USA<br>
+      Advisor: Prof. Dr. Roummel Marcia
+    </p>
+    <div class="hero-interests">
+      <p class="hero-interests-label">Research Interests</p>
+      <div class="hero-int-tags">
+        <span class="hero-int-tag">Machine Learning</span>
+        <span class="hero-int-tag">Deep Learning</span>
+        <span class="hero-int-tag">Mathematical Biology</span>
+        <span class="hero-int-tag">Numerical Analysis</span>
+        <span class="hero-int-tag">Time Series Analysis</span>
+        <span class="hero-int-tag">Data-Driven Modelling</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#research" class="btn-primary">View Publications</a>
+      <a href="#contact" class="btn-ghost">Contact Me</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-avatar">
+        <!-- Replace src with your real photo URL -->
+        <span>WU</span>
+      </div>
+      <div class="profile-info">
+        <h3>Md. Wali Ullah</h3>
+        <p>PhD Student · UC Merced</p>
+        <div class="profile-stats">
+          <div class="pstat">
+            <div class="pstat-num">4</div>
+            <div class="pstat-label">Papers</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-num">3</div>
+            <div class="pstat-label">Published</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-num">5+</div>
+            <div class="pstat-label">Projects</div>
+          </div>
+        </div>
+        <div class="profile-links">
+          <a href="mailto:mdwaliullah@ucmerced.edu" class="plink" title="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+          </a>
+          <a href="https://scholar.google.com" target="_blank" class="plink" title="Google Scholar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 11h8M12 7v8"/></svg>
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="plink" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><path d="M7 10v8M7 7v.01M12 10v8m0-5a3 3 0 0 1 6 0v5"/></svg>
+          </a>
+          <a href="https://github.com" target="_blank" class="plink" title="GitHub">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">01 — Profile</div>
+      <h2 class="section-title">About <em>Me</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="about-layout">
+      <div class="about-text reveal">
+        <p>I am <strong>Md. Wali Ullah</strong>, a PhD student in Applied Mathematics at the <strong>University of California, Merced</strong>, under the supervision of <a href="#">Prof. Dr. Roummel Marcia</a>. My research bridges mathematical theory and real-world data, with a focus on developing models that are both mathematically rigorous and practically meaningful.</p>
+        <p>My primary research interests lie in <strong>Machine Learning, Deep Learning, Mathematical Biology, and Numerical Analysis</strong>. I am particularly passionate about data-driven mathematical modelling and time series analysis, with applications spanning public health, environmental science, and agriculture.</p>
+        <p>As a <strong>Graduate Teaching Assistant</strong> at UC Merced, I contribute to education in Applied Mathematics and am committed to fostering analytical thinking and scientific curiosity in the next generation of mathematicians.</p>
+        <p>Before joining UC Merced, I served as a <strong>Lecturer in Mathematics</strong> at Bangladesh Army International University of Science and Technology and as a <strong>Research Assistant</strong> at Noakhali Science and Technology University (NSTU), where I contributed to multiple peer-reviewed publications.</p>
+        <div class="research-areas">
+          <p class="ra-title">Tools &amp; Technologies</p>
+          <div class="ra-grid">
+            <span class="ra-tag">Python</span>
+            <span class="ra-tag">MATLAB</span>
+            <span class="ra-tag">Mathematica</span>
+            <span class="ra-tag">TensorFlow</span>
+            <span class="ra-tag">Scikit-learn</span>
+            <span class="ra-tag">Pandas / NumPy</span>
+            <span class="ra-tag">SciPy</span>
+            <span class="ra-tag">Matplotlib / Seaborn</span>
+            <span class="ra-tag gold">LaTeX</span>
+            <span class="ra-tag gold">Excel</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-panel">
+        <div class="info-card reveal">
+          <div class="info-card-label">Current Position</div>
+          <div class="info-card-title">PhD Student</div>
+          <div class="info-card-sub">Applied Mathematics · UC Merced<br>Advisor: Prof. Dr. Roummel Marcia</div>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-card-label">Education</div>
+          <div class="info-card-title">MSc · GPA 3.61 / 4.00</div>
+          <div class="info-card-sub">Applied Mathematics · NSTU, Bangladesh (2022)</div>
+          <div style="margin-top:0.6rem">
+            <div class="info-card-title">BSc · GPA 3.62 / 4.00</div>
+            <div class="info-card-sub">Applied Mathematics · NSTU, Bangladesh (2018)</div>
+          </div>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-card-label">Leadership</div>
+          <div class="info-card-sub" style="line-height:2">
+            Former Treasurer · NSTU Mathematics Club<br>
+            Former Exec. Member · NSTU Science Club<br>
+            Former Vice-President · NSTU Sonar Bangla Family
+          </div>
+        </div>
+        <div class="info-card reveal">
+          <div class="info-card-label">Honours &amp; Awards</div>
+          <div class="awards-list">
+            <div class="award-row">
+              <div class="award-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div class="award-body">
+                <strong>National Science &amp; Technology Fellowship 2023–24</strong>
+                <span>Ministry of Science and Technology, Bangladesh</span>
+              </div>
+            </div>
+            <div class="award-row">
+              <div class="award-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div class="award-body">
+                <strong>MS Research Fellowship, 2024</strong>
+                <span>Research Cell, NSTU</span>
+              </div>
+            </div>
+            <div class="award-row">
+              <div class="award-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+              <div class="award-body">
+                <strong>Merit-Based Govt. JSC Scholarship, 2012</strong>
+                <span>Government of Bangladesh</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PUBLICATIONS ═══════════════ -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">02 — Scholarship</div>
+      <h2 class="section-title">Research <em>Publications</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="pub-grid">
+
+      <div class="pub-item reveal">
+        <div class="pub-index">01</div>
+        <div class="pub-content">
+          <div class="pub-year-badge">2024</div>
+          <div class="pub-title">Clinically Adaptable Machine Learning Model to Identify Early Appreciable Features of Diabetes</div>
+          <div class="pub-authors">N. Nipa, M. H. Riyad, S. Satu, <strong>Waliullah</strong>, K. C. Howlader, and M. A. Moni</div>
+          <div class="pub-journal">Intelligent Medicine, Vol. 4, No. 1, pp. 22–32</div>
+          <a href="https://doi.org/10.1016/j.imed.2023.01.003" target="_blank" class="pub-doi">DOI: 10.1016/j.imed.2023.01.003 ↗</a>
+        </div>
+        <div class="pub-status published">Published</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-index">02</div>
+        <div class="pub-content">
+          <div class="pub-year-badge">2025</div>
+          <div class="pub-title">Unveiling the Future: Wavelet-ARIMAX Analysis of Climate and Diarrhea Dynamics in Bangladesh's Urban Centers</div>
+          <div class="pub-authors"><strong>M. Waliullah</strong>, M. J. Hossain, M. R. Hasan, A. Hannan, and M. M. Rahman</div>
+          <div class="pub-journal">BMC Public Health, Vol. 25, No. 1, pp. 318–318</div>
+          <a href="https://doi.org/10.1186/s12889-024-20920-z" target="_blank" class="pub-doi">DOI: 10.1186/s12889-024-20920-z ↗</a>
+        </div>
+        <div class="pub-status published">Published</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-index">03</div>
+        <div class="pub-content">
+          <div class="pub-year-badge">2025</div>
+          <div class="pub-title">Topological Data Analysis and Wavelet-Unsupervised Machine Learning Approaches to Identifying Flooding and Non-Flooding Zones</div>
+          <div class="pub-authors">M. R. Hasan, M. J. Hossain, <strong>M. Waliullah</strong>, A. Hannan, and M. M. Rahman</div>
+          <div class="pub-journal">IEEE Access, Vol. 13, pp. 111710–111721</div>
+          <a href="https://doi.org/10.1109/ACCESS.2025.3583581" target="_blank" class="pub-doi">DOI: 10.1109/ACCESS.2025.3583581 ↗</a>
+        </div>
+        <div class="pub-status published">Published</div>
+      </div>
+
+      <div class="pub-item reveal">
+        <div class="pub-index">04</div>
+        <div class="pub-content">
+          <div class="pub-year-badge">2025</div>
+          <div class="pub-title">An Advanced Technique for Enhancing Predictive Accuracy of Fish Production: Insights from Kaptai Lake, Bangladesh</div>
+          <div class="pub-authors"><strong>Waliullah, M.</strong>, Hossain, M. J., Hannan, A., Begum, S., &amp; Hasan, M. R.</div>
+          <div class="pub-journal">Heliyon — Manuscript ID: HELIYON-D-25-09381</div>
+        </div>
+        <div class="pub-status review">Under Review</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EXPERIENCE & EDUCATION ═══════════════ -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">03 — Curriculum Vitae</div>
+      <h2 class="section-title">Experience &amp; <em>Education</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="exp-columns">
+      <!-- Professional Experience -->
+      <div>
+        <div class="exp-col-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          Professional Experience
+        </div>
+        <div class="cv-timeline">
+
+          <div class="cv-item">
+            <div>
+              <div class="cv-period">Aug 2025<br>Present</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-role">Graduate Teaching Assistant</div>
+              <div class="cv-org">University of California, Merced — CA, USA</div>
+              <div class="cv-desc">Supporting Applied Mathematics courses at the graduate and undergraduate level. Conducting office hours, grading, and delivering recitation sessions.</div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div>
+              <div class="cv-period">Dec 2024<br>Mar 2025</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-role">Lecturer in Mathematics</div>
+              <div class="cv-org">Bangladesh Army International University of Science and Technology · Cumilla, Bangladesh</div>
+              <div class="cv-desc">Delivered undergraduate mathematics lectures at the Faculty of Science and Humanities. Developed course materials and assessed student progress.</div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div>
+              <div class="cv-period">Dec 2022<br>May 2023</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-role">Research Assistant</div>
+              <div class="cv-org">Noakhali Science and Technology University · Bangladesh</div>
+              <div class="cv-desc">Led a computer vision project on Pineapple Disease Recognition for sustainable agricultural production using CNN-based deep learning.</div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div>
+              <div class="cv-period">Feb 2020<br>Jan 2021</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-role">Research Volunteer</div>
+              <div class="cv-org">Research Cell · Noakhali Science and Technology University</div>
+              <div class="cv-desc">Engaged in foundational research activities in data analysis and mathematical modelling, developing core scientific research skills.</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Education & Workshops -->
+      <div>
+        <div class="exp-col-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2.2 2.7 4 6 4s6-1.8 6-4v-5"/></svg>
+          Education
+        </div>
+        <div class="cv-timeline">
+
+          <div class="cv-item">
+            <div>
+              <div class="cv-period">2025<br>Present</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-role">Doctor of Philosophy</div>
+              <div class="cv-org">Applied Mathematics · University of California, Merced</div>
+              <div class="cv-desc">Advisor: Prof. Dr. Roummel Marcia. Pursuing interdisciplinary research in applied and computational mathematics.</div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div>
+              <div class="cv-period">2021<br>2022</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-role">Master of Science</div>
+              <div class="cv-org">Applied Mathematics · NSTU, Bangladesh</div>
+              <span class="cv-gpa">GPA 3.61 / 4.00</span>
+              <div class="cv-desc" style="margin-top:0.5rem">Thesis: "Unveiling the Future: Wavelet-ARIMAX Analysis of Climate and Diarrhea Dynamics in Bangladesh's Urban Centers." Published in BMC Public Health.</div>
+            </div>
+          </div>
+
+          <div class="cv-item">
+            <div>
+              <div class="cv-period">2017<br>2018</div>
+            </div>
+            <div class="cv-body">
+              <div class="cv-role">Bachelor of Science</div>
+              <div class="cv-org">Applied Mathematics · NSTU, Bangladesh</div>
+              <span class="cv-gpa">GPA 3.62 / 4.00</span>
+              <div class="cv-desc" style="margin-top:0.5rem">Project: "Deep Learning Powered Potato Leaf Disease Detection and Image Classification with CNN."</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="exp-col-title" style="margin-top:2.5rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Seminars &amp; Workshops
+        </div>
+        <div class="cv-timeline">
+          <div class="cv-item">
+            <div><div class="cv-period">Dec 2023</div></div>
+            <div class="cv-body">
+              <div class="cv-role" style="font-size:0.85rem">Crafting an Impactful Scientific Research Paper</div>
+              <div class="cv-org">Dept. of Applied Mathematics, NSTU</div>
+            </div>
+          </div>
+          <div class="cv-item">
+            <div><div class="cv-period">Jan 2023</div></div>
+            <div class="cv-body">
+              <div class="cv-role" style="font-size:0.85rem">How to Write a Good Research Paper</div>
+              <div class="cv-org">Dept. of Applied Mathematics, NSTU</div>
+            </div>
+          </div>
+          <div class="cv-item">
+            <div><div class="cv-period">Apr 2021</div></div>
+            <div class="cv-body">
+              <div class="cv-role" style="font-size:0.85rem">Scientific Poster Presentation Workshop</div>
+              <div class="cv-org">NSTU Science Club</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2rem">
+          <a href="#" class="btn-primary">Download Full CV (PDF)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">04 — Portfolio</div>
+      <h2 class="section-title">Research <em>Projects</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-num">01</div>
+        <div class="proj-category">Time Series · Public Health</div>
+        <div class="proj-title">Wavelet-ARIMAX Climate &amp; Disease Modelling</div>
+        <div class="proj-desc">Applied Wavelet Transform with ARIMAX to forecast how climate variables drive diarrhea dynamics across Bangladeshi urban centers. MSc thesis work published in BMC Public Health (2025).</div>
+        <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Wavelet</span><span class="proj-tag">ARIMAX</span><span class="proj-tag">Time Series</span></div>
+        <span class="proj-status">✓ Published · BMC Public Health</span>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">02</div>
+        <div class="proj-category">Machine Learning · Healthcare</div>
+        <div class="proj-title">Early Diabetes Feature Detection</div>
+        <div class="proj-desc">Clinically adaptable ML pipeline identifying early-stage diabetes markers from clinical data, enhancing diagnostic support for healthcare practitioners. Published in Intelligent Medicine (2024).</div>
+        <div class="proj-tags"><span class="proj-tag">Scikit-learn</span><span class="proj-tag">Feature Engineering</span><span class="proj-tag">Clinical Data</span></div>
+        <span class="proj-status">✓ Published · Intelligent Medicine</span>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">03</div>
+        <div class="proj-category">TDA · Environmental Science</div>
+        <div class="proj-title">Flood Zone Classification via TDA</div>
+        <div class="proj-desc">Combined Topological Data Analysis with wavelet-based unsupervised learning to accurately classify flood-prone and non-flood regions from geospatial data. Published in IEEE Access (2025).</div>
+        <div class="proj-tags"><span class="proj-tag">TDA</span><span class="proj-tag">Unsupervised ML</span><span class="proj-tag">Wavelet</span></div>
+        <span class="proj-status">✓ Published · IEEE Access</span>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">04</div>
+        <div class="proj-category">Predictive Modelling · Agriculture</div>
+        <div class="proj-title">Fish Production Forecasting — Kaptai Lake</div>
+        <div class="proj-desc">Advanced predictive model for fish production volume in Kaptai Lake, Bangladesh, leveraging data-driven time series approaches to support sustainable aquaculture management.</div>
+        <div class="proj-tags"><span class="proj-tag">Python</span><span class="proj-tag">Forecasting</span><span class="proj-tag">Aquaculture</span></div>
+        <span class="proj-status review">⏳ Under Review · Heliyon</span>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">05</div>
+        <div class="proj-category">Deep Learning · Agriculture</div>
+        <div class="proj-title">Pineapple Disease Recognition System</div>
+        <div class="proj-desc">Computer vision pipeline detecting pineapple crop diseases from images using deep neural networks, supporting precision agriculture and reducing crop loss.</div>
+        <div class="proj-tags"><span class="proj-tag">TensorFlow</span><span class="proj-tag">CNN</span><span class="proj-tag">Computer Vision</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">06</div>
+        <div class="proj-category">Deep Learning · Image Classification</div>
+        <div class="proj-title">Potato Leaf Disease Detection</div>
+        <div class="proj-desc">BSc capstone project applying CNN-based deep learning to classify and detect potato leaf diseases from field images, demonstrating early applied ML research capacity.</div>
+        <div class="proj-tags"><span class="proj-tag">CNN</span><span class="proj-tag">Deep Learning</span><span class="proj-tag">Image Classification</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PHOTO GALLERY ═══════════════ -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">05 — Visual Archive</div>
+      <h2 class="section-title">Photo <em>Gallery</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <p class="gallery-intro reveal">
+      A visual record of my academic journey — conferences, seminars, campus life at UC Merced, and research milestones. Replace the placeholders below with your own photos.
+    </p>
+    <div class="gallery-filters reveal">
+      <button class="gf-btn active" data-filter="all">All</button>
+      <button class="gf-btn" data-filter="conference">Conferences</button>
+      <button class="gf-btn" data-filter="campus">Campus Life</button>
+      <button class="gf-btn" data-filter="research">Research</button>
+      <button class="gf-btn" data-filter="awards">Awards</button>
+    </div>
+    <div class="gallery-masonry" id="gallery-grid">
+
+      <!-- Slot 1 – tall -->
+      <div class="gallery-item" data-category="campus" data-caption="UC Merced Campus" data-sub="Merced, California">
+        <div class="gallery-placeholder" style="aspect-ratio:3/4;min-height:240px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">📷</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Campus / UC Merced</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">UC Merced Campus<span class="gallery-sub">Merced, California</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+      <!-- Slot 2 – short -->
+      <div class="gallery-item" data-category="conference" data-caption="Research Conference" data-sub="Academic Presentation">
+        <div class="gallery-placeholder" style="aspect-ratio:4/3;min-height:160px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">🎤</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Conference / Presentation</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Research Conference<span class="gallery-sub">Academic Presentation</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+      <!-- Slot 3 – medium -->
+      <div class="gallery-item" data-category="research" data-caption="Laboratory Work" data-sub="Research Environment">
+        <div class="gallery-placeholder" style="aspect-ratio:1/1;min-height:180px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">🔬</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Research / Lab</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Laboratory Work<span class="gallery-sub">Research Environment</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+      <!-- Slot 4 – tall -->
+      <div class="gallery-item" data-category="awards" data-caption="Awards Ceremony" data-sub="National S&T Fellowship">
+        <div class="gallery-placeholder" style="aspect-ratio:3/4;min-height:220px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">🏆</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Awards / Fellowship</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Awards Ceremony<span class="gallery-sub">National S&T Fellowship</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+      <!-- Slot 5 – wide -->
+      <div class="gallery-item" data-category="conference" data-caption="Scientific Poster Presentation" data-sub="NSTU Science Club, 2021">
+        <div class="gallery-placeholder" style="aspect-ratio:16/9;min-height:160px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">📊</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Poster Presentation</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Scientific Poster Presentation<span class="gallery-sub">NSTU Science Club, 2021</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+      <!-- Slot 6 -->
+      <div class="gallery-item" data-category="campus" data-caption="Graduation / Academic Ceremony" data-sub="NSTU, Bangladesh">
+        <div class="gallery-placeholder" style="aspect-ratio:3/4;min-height:200px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">🎓</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Graduation</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Graduation Ceremony<span class="gallery-sub">NSTU, Bangladesh</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+      <!-- Slot 7 -->
+      <div class="gallery-item" data-category="research" data-caption="Research Group Meeting" data-sub="UC Merced Applied Math">
+        <div class="gallery-placeholder" style="aspect-ratio:4/3;min-height:160px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">👥</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Group / Team</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Research Group Meeting<span class="gallery-sub">UC Merced Applied Math</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+      <!-- Slot 8 -->
+      <div class="gallery-item" data-category="campus" data-caption="Merced, California" data-sub="UC Merced Environment">
+        <div class="gallery-placeholder" style="aspect-ratio:1/1;min-height:180px">
+          <div>
+            <div style="font-size:2rem;margin-bottom:0.5rem;opacity:0.3">🌉</div>
+            <div>Add your photo here</div>
+            <div style="font-size:0.65rem;margin-top:0.3rem;opacity:0.5">Campus / California</div>
+          </div>
+        </div>
+        <div class="gallery-overlay"><div class="gallery-caption">Merced, California<span class="gallery-sub">UC Merced Environment</span></div></div>
+        <div class="gallery-expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></div>
+      </div>
+
+    </div>
+    <p class="gallery-intro" style="margin-top:2rem;font-size:0.75rem;opacity:0.5;text-align:center">
+      To add real photos: replace the placeholder divs with &lt;img src="your-photo.jpg"&gt; tags inside each .gallery-item
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label">06 — Get In Touch</div>
+      <h2 class="section-title">Contact &amp; <em>Collaboration</em></h2>
+      <div class="section-rule"></div>
+    </div>
+    <div class="contact-layout">
+      <div>
+        <div class="contact-text reveal">
+          <h3>Open to Research<br><em>Collaboration</em></h3>
+          <p>I welcome inquiries from researchers, faculty, and students interested in collaboration on topics spanning Machine Learning, Mathematical Biology, Numerical Analysis, and Data-Driven Modelling.</p>
+          <p>Whether you are exploring joint research, seeking a teaching partnership, or simply want to discuss applied mathematics — please don't hesitate to reach out.</p>
+        </div>
+        <div class="contact-details">
+          <a href="mailto:mdwaliullah@ucmerced.edu" class="contact-row reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            <div class="contact-row-info">
+              <div class="contact-row-label">Email</div>
+              <div class="contact-row-value">mdwaliullah@ucmerced.edu</div>
+            </div>
+          </a>
+          <a href="tel:2092616799" class="contact-row reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 15.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 4.44h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.59 12a16 16 0 0 0 5 5l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div class="contact-row-info">
+              <div class="contact-row-label">Phone</div>
+              <div class="contact-row-value">+1 (209) 261-6799</div>
+            </div>
+          </a>
+          <div class="contact-row reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div class="contact-row-info">
+              <div class="contact-row-label">Location</div>
+              <div class="contact-row-value">Merced, CA, USA</div>
+            </div>
+          </div>
+          <a href="https://scholar.google.com" target="_blank" class="contact-row reveal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 11h8M12 7v8"/></svg>
+            <div class="contact-row-info">
+              <div class="contact-row-label">Google Scholar</div>
+              <div class="contact-row-value"><a href="https://scholar.google.com" target="_blank">View Profile ↗</a></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form reveal">
+        <h4>Send a Message</h4>
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@university.edu"/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Research Collaboration Inquiry"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Write your message here…"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;border:none;cursor:pointer">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-brand">Md. <span>Wali Ullah</span></div>
+  <ul class="footer-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Publications</a></li>
+    <li><a href="#experience">CV</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 · UC Merced · Applied Mathematics</div>
+</footer>
+
+<script>
+/* ── Nav scroll shadow ── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+/* ── Scroll reveal ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal, .cv-item').forEach(el => revealObs.observe(el));
+
+/* ── Gallery filters ── */
+const filterBtns = document.querySelectorAll('.gf-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    galleryItems.forEach(item => {
+      item.style.display = (f === 'all' || item.dataset.category === f) ? '' : 'none';
+    });
+  });
+});
+
+/* ── Lightbox ── */
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCaption = document.getElementById('lb-caption');
+let lbImages = [], lbIndex = 0;
+
+function buildImageList() {
+  lbImages = Array.from(galleryItems).map(item => {
+    const img = item.querySelector('img');
+    return {
+      src: img ? img.src : '',
+      caption: item.dataset.caption || '',
+      sub: item.dataset.sub || ''
+    };
+  }).filter(i => i.src);
+}
+buildImageList();
+
+galleryItems.forEach((item, i) => {
+  item.addEventListener('click', () => {
+    const real = item.querySelector('img');
+    if (!real) return; // placeholder, no real image yet
+    buildImageList();
+    lbIndex = lbImages.findIndex(x => x.src === real.src);
+    openLb();
+  });
+});
+
+function openLb() {
+  if (!lbImages.length) return;
+  const d = lbImages[lbIndex];
+  lbImg.src = d.src;
+  lbCaption.textContent = d.caption + (d.sub ? ' — ' + d.sub : '');
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb() {
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('lb-close').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.getElementById('lb-prev').addEventListener('click', e => {
+  e.stopPropagation();
+  lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length;
+  openLb();
+});
+document.getElementById('lb-next').addEventListener('click', e => {
+  e.stopPropagation();
+  lbIndex = (lbIndex + 1) % lbImages.length;
+  openLb();
+});
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + lbImages.length) % lbImages.length; openLb(); }
+  if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % lbImages.length; openLb(); }
+});
+</script>
+</body>
+</html>
